@@ -48,12 +48,31 @@ brew install mysql
 brew services start mysql
 ```
 
-**SQLite の中身を確認**
+**MySQL データベース作成**
 
 ```bash
-sqlite3 app/instance/manga.db
-.table
-SELECT * FROM manga LIMIT 5;
+mysql -u root
+```
+
+```bash
+CREATE DATABASE manga_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+SHOW DATABASES;
+EXIT;
+```
+
+**Flask アプリの起動とテーブル作成・確認**
+
+```bash
+python3 -m app.manga_app
+```
+
+```bash
+mysql -u root
+```
+
+```bash
+USE manga_db;
+SHOW TABLES;
 ```
 
 ## 開発サーバーの起動
@@ -73,5 +92,15 @@ python -m flask --app app.manga_app --debug run
 ## ディレクトリ構成
 
 ```plaintext
+Manga/
+├── app/
+│   ├── __init__.py      ← Flaskアプリ・DB定義・create_app関数
+│   ├── manga_app.py     ← 実行エントリーポイント
+│   ├── models.py        ← テーブル定義
+│   └── templates/
+│       └── home.html
+├── .gitignore
+├── requirements.txt
+└── README.md
 
 ```

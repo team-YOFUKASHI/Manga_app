@@ -1,18 +1,14 @@
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from dotenv import load_dotenv
-import os
+from app import create_app, db
 
-load_dotenv()
-
-db = SQLAlchemy()
-
-app = Flask(__name__)
-
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
-app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app = create_app()
 
 
 @app.route("/")
 def hello_world():
     return "Hello, World!"
+
+
+if __name__ == "__main__":
+    with app.app_context():  # ← Flaskアプリのコンテキストを有効化
+        db.create_all()
+        print("All tables created successfully!")
